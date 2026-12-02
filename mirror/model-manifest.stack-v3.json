@@ -1,0 +1,684 @@
+{
+ "bottom_catch": {
+  "dials": [
+   {
+    "current": [
+     0.3,
+     0.25,
+     0.2,
+     0.15,
+     0.1
+    ],
+    "graded": "sim graded all five tiers (fill model A, lane side): 0.30 +$3.6799 (48 fires, sturdiest) / 0.25 +$4.2136 (39 fires, headline) / 0.20 +$3.8666 / 0.15 +$4.2742 / 0.10 ride +$5.4583 \u2014 all at the sell-at-0.50 exit except 0.10 (ride); deep tiers (0.20 and below) rest on the two Nov 30 windows and are flagged thin",
+    "name": "tiers",
+    "options": "each tier independently on/off; a catch fires on the first touch at-or-below an enabled tier, one catch per window per tier"
+   },
+   {
+    "current": 60,
+    "graded": "the sim's most robust finding: lane touches with >=60s left won 31-40% of settlements and hold ALL the profit; touches with <60s left went 0-for-62 on settlements across all five tiers (win_rate 0.0 in every tier's <60s bucket)",
+    "name": "clock_gate_seconds",
+    "options": "touches with FEWER than this many seconds remaining in the window are gated out (recorded as gated, never caught)",
+    "status_flag": "PROVEN"
+   },
+   {
+    "current": "terry_only",
+    "graded": "the control group (catching any cratered side in any window) lost at every tier, exit and fill model: tier 0.25 fill A = -$164.63 (sell 0.50) / -$201.42 (+0.15) / -$123.66 (ride) over 2,930 fires; the caught side won only 4.6-18% of settlements",
+    "name": "side_lock",
+    "options": "terry_only is the ONLY graded option \u2014 the catch may fire solely on the side Terry called / the lane is playing",
+    "status_flag": "PROVEN \u2014 NOT OPTIONAL"
+   },
+   {
+    "current": 0.25,
+    "graded": "the sim's stake throughout (meta.stake = 0.25); every loss in every cell is exactly -$0.25 by construction",
+    "name": "stake_flat_usd",
+    "options": "flat stake per catch, independent of the growth solve"
+   },
+   {
+    "current": "sell_at_0.50",
+    "graded": "exit ranking consistent across cohorts: sell-at-0.50 >= ride > +0.15 scalp > x1.6 > x1.4. Tier 0.25 fill A: sell 0.50 +$4.2136 (payoff 3.30) vs ride +$2.2444 vs +0.15 +$2.1109; the grounding-dip-buy exits (x1.4/x1.6) are the WORST at extreme depths",
+    "name": "primary_exit",
+    "options": [
+     "sell_at_0.50",
+     "ride",
+     "scalp_+0.15",
+     "x1.4",
+     "x1.6"
+    ]
+   },
+   {
+    "current": [
+     "ride",
+     "scalp_+0.15"
+    ],
+    "graded": "tier 0.25 fill A: ride +$2.2444, scalp +0.15 +$2.1109 (39 catches each)",
+    "name": "secondary_exits",
+    "options": "graded alongside the primary on every catch so the exit ranking stays current as paper data accrues"
+   },
+   {
+    "current": "resting_limit_at_tier",
+    "graded": "model A (premade resting limit at the tier) is the only executable form: model B (react after seeing the bottom) missed ~77% of touches \u2014 at tier 0.25 only 9 of 39 touches filled (30 misses); its fat per-fire numbers rest on 4-11 fires",
+    "name": "fill_model",
+    "options": [
+     "resting_limit_at_tier (model A)",
+     "next_print (model B)"
+    ],
+    "status_flag": "PROVEN"
+   },
+   {
+    "current": null,
+    "name": "terry_confidence_floor",
+    "note": "Logged on every catch; floor to be set by paper grades, not guessed. No confidence gate is applied until the paper record says where it belongs.",
+    "status_flag": "UNSET"
+   }
+  ],
+  "evidence": {
+   "headline_grades": {
+    "control_group_any_side_tier_0.25_fill_A": {
+     "fires": 2930,
+     "net_pl_usd_ride": -123.6604,
+     "net_pl_usd_scalp_plus_0.15": -201.4228,
+     "net_pl_usd_sell_at_0.50": -164.6347,
+     "note": "catching ANY cratered side loses at every tier/exit \u2014 Terry's selection is the edge, not the bottom-fishing"
+    },
+    "tier_0.25_fill_A_ride": {
+     "fires": 39,
+     "net_pl_usd": 2.2444
+    },
+    "tier_0.25_fill_A_scalp_plus_0.15": {
+     "fires": 39,
+     "net_pl_usd": 2.1109
+    },
+    "tier_0.25_fill_A_sell_at_0.50": {
+     "fires": 39,
+     "net_pl_usd": 4.2136,
+     "payoff_ratio": 3.3,
+     "per_catch_usd": 0.108,
+     "settle_win_rate": 0.2051
+    },
+    "tier_0.30_fill_A_sell_at_0.50": {
+     "fires": 48,
+     "net_pl_usd": 3.6799,
+     "note": "sturdiest tier \u2014 the only tier that stays positive with its best catch removed"
+    }
+   },
+   "honesty_flags": [
+    "Deep-tier lane profits are concentrated in two Nov 30 windows (17:05Z fill 0.08 -> +$2.875; 19:30Z fill 0.03 -> +$8.0833); removing the single best catch flips tier 0.25's +0.15-scalp and ride results negative.",
+    "The lane cohort is ~25 hours / 242 rounds \u2014 one evening of lane tape. Paper-prove further before any real quarter rides on it.",
+    "Roughly half of lane catches overlap windows where the booked dip add already fired."
+   ],
+   "results": "~/workspace/micro-math/bottom-catch-results-2026-12-01.json",
+   "sample": "3,245 pathwatch windows (2026-11-19T19:05Z to 2026-12-01T17:35Z), 3,152 graded; headline cohort = 242 settled lane rounds; path prints cleaned with the re-arm study's three rules (29,328 of 65,956 prints dropped)",
+   "sim": "~/workspace/micro-math/bottom_catch_sim_20261201.py",
+   "study": "~/workspace/micro-math/bottom-catch-sim-2026-12-01.md"
+  },
+  "layer_id": "bottom-catch",
+  "live": true,
+  "name": "BOTTOM-CATCH (the grab model)",
+  "paper_only": false,
+  "role": "Secondary grab set: on a window the lane is already playing, if our side's price craters to a tier print, a premade resting limit order at the tier buys a flat small stake of the same side with the sell ticket attached at the same moment \u2014 the buy and the sell are planned together so the scalp can react in the split second the bottom prints.",
+  "source": {
+   "implementation": "paper overlay engine 'bottom-catch' in paper_overlays",
+   "location": "~/workspace/goals/agentic-ai-earners-portfolio/hidden_files/paper-tennis/nodal/",
+   "summary_file": "paper_overlays_summary.json (engine key: bottom-catch)"
+  },
+  "status": "LIVE",
+  "warning": "LIVE \u2014 promoted on David's word (2026-12-01, ~12:58 EST: the bottom catch is worthy of real trials; run everything live) and swapped in as part of STACK-1 at 2026-12-01T18:12:03Z; see the 'swap_record' block. Live tiers: 0.30/0.25 as engine CATCH-3025 and 0.10 as engine DEEP-GRAB-10 in micro_lane.py, gated on the CATCH-ARMED file; tiers 0.20/0.15 remain paper-only in the overlay. Any copy of this manifest with different dials or a different pinned hash is a different model, never adopted silently."
+ },
+ "code": {
+  "executor": "real_executor.py",
+  "file": "micro_lane.py",
+  "location": "~/workspace/goals/agentic-ai-earners-portfolio/hidden_files/paper-tennis/nodal/",
+  "md5": "6e49182f38c06dd42354596cc27d8b35",
+  "pre_fixpack_backup": "micro_lane.py.bak-20261201-fixpack",
+  "pre_fixpack_md5": "746a5108ba4e8888493df3ce64363595"
+ },
+ "dip_ladder": {
+  "add_stake_frac_of_original": [
+   0.3333333333333333
+  ],
+  "enabled": true,
+  "fracs_constant": "DIP_FRACS = (1/3, 0.5); the 0.5 entry is unreachable while DIP_MAX_ADDS = 1 and is kept so the graded sizing math stays readable",
+  "max_adds": 1,
+  "scope": "committed Terry first-call positions only, only while the growth run is RUNNING; no adds on NO_PLAY/skipped windows; no standalone dip trades",
+  "step": 0.1,
+  "step_basis": "relative off our own entry: add fires when the tradeable price for our side <= entry_price - 0.10",
+  "ticket": {
+   "cap": 0.99,
+   "cap_note": "cap binds only on fills above 0.84; it is a venue-validity guard (the retired two-tranche design capped at 0.97 to keep tranches from colliding)",
+   "creation": "premade atomically inside the fill step itself (UP = resting GTC sell; DOWN = armed watched sell); the add's shares are never merged into the original position; whatever the ticket does not sell rides to settlement with the add",
+   "kind": "safe",
+   "lift": 0.15,
+   "price_formula": "min(0.99, round(fill_price + 0.15, 2))",
+   "share_frac": 1.0,
+   "tranches": 1
+  }
+ },
+ "exit30": {
+  "applies_only_if_entry_below": 0.7,
+  "enabled": true,
+  "entries_at_or_above_0.70": "ride to settlement untouched",
+  "mult": 1.3,
+  "ride_above": 0.97,
+  "ride_above_effect": "a live price already >= 0.97 rides to settlement even for an eligible position",
+  "sell_zone": "entry_price x 1.30 <= live side price < 0.97 -> sell the FULL position on the spot (marketable), unconditionally"
+ },
+ "growth_solve": {
+  "clamp": {
+   "floor": 0.05,
+   "hard_cap": 3.0,
+   "max_abs": "whole_bank",
+   "max_frac_of_bank": 0.25
+  },
+  "confidence_floor_effect": "Terry first-call pct < 80.0 -> succession forced to x1.0 (GROWTH_CONF_FLOOR); the overdue brake still applies",
+  "confidence_floor_pct": 80.0,
+  "formula": "stake = TF(tokens) x whole_bank x ask/(1-ask) x succession x overdue_brake, then clamped",
+  "overdue_brake": {
+   "first_cut": "win_streak >= ceil(1/q) -> stake x 0.50",
+   "first_cut_mult": 0.5,
+   "q": "lane's own Terry-lane loss rate l/(w+l) at solve time; rule-of-three q = 3/n while the record shows zero losses",
+   "second_cut": "win_streak >= ceil(2/q) -> stake x 0.25",
+   "second_cut_mult": 0.25
+  },
+  "succession": "min(1.25 ** win_streak, 3.0)",
+  "tf_table": {
+   "ceiling": 0.02,
+   "in_words": "<=3 tokens 1.00% / 4: 1.25% / 5: 1.50% / 6: 1.75% / 7+: 2.00%",
+   "per_extra_token": 0.0025,
+   "source": "ladder_tf(): LADDER_BASE_TF 0.01, LADDER_TF_STEP 0.0025, LADDER_TF_CEIL 0.02",
+   "tokens_3": 0.01,
+   "tokens_lt_3": 0.01
+  },
+  "whole_bank": "ladder_total = sum of all state buckets (pot + piggy + backup + vault)"
+ },
+ "layers": [
+  {
+   "canonical_fields": [
+    "run_guard"
+   ],
+   "dials": [
+    {
+     "current": 11.0,
+     "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+     "meaning": "the +/- $11 run guard (won_at +11.00 / burned_at -11.00)",
+     "name": "target_usd",
+     "source_field": "run_guard.target"
+    }
+   ],
+   "id": "run-guard",
+   "live": true,
+   "name": "RUN GUARD (frame, not a firing layer)",
+   "order": 0,
+   "role": "The frame around the whole run: cum_pl >= +target -> WON, cum_pl <= -target -> BURNED; on a flip, staking reverts to the turtle automatically and the dip ladder goes dark. Listed at order 0 because it frames the stack rather than firing inside a window.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "trigger",
+    "market"
+   ],
+   "dials": [],
+   "dials_note": "No tweakable dials by design \u2014 first-call-only is the model's foundation, not a setting.",
+   "id": "terry-base",
+   "live": true,
+   "name": "TERRY BASE",
+   "order": 1,
+   "role": "The trigger. Terry's FIRST CALL for the window (and only the first call) opens the round; locks and later calls never trigger an entry.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "growth_solve"
+   ],
+   "dials": [],
+   "dials_note": "Parameters carried verbatim in 'growth_solve'; the graded tweakables David named for this stack live in the dip, wire, exit and guard layers below.",
+   "id": "growth-solve",
+   "live": true,
+   "name": "GROWTH SOLVE",
+   "order": 2,
+   "role": "Sizes the entry stake: TF(tokens) x whole bank x ask/(1-ask) x succession x overdue brake, clamped; Terry first-call confidence under 80% forces succession to x1.0.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "dip_ladder"
+   ],
+   "dials": [
+    {
+     "current": 0.1,
+     "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+     "meaning": "add fires when our side's price <= entry_price - step (relative off our own entry)",
+     "name": "step",
+     "source_field": "dip_ladder.step"
+    },
+    {
+     "current": 1,
+     "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+     "meaning": "maximum dip adds per round (cut 2 -> 1 by the Nov 30 risk-fix)",
+     "name": "max_adds",
+     "source_field": "dip_ladder.max_adds"
+    },
+    {
+     "current": 0.15,
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md (Leg 1 ticket audit + Leg 2: 100% SAFE-ONLY @ fill+0.15 ranked #1 on both bases)",
+     "meaning": "the single sell ticket sits at fill + 0.15 (100% of the add, cap 0.99) \u2014 the retired 0.98 top tranche is deleted",
+     "name": "ticket_lift",
+     "source_field": "dip_ladder.ticket.lift"
+    },
+    {
+     "current": [
+      0.3333333333333333
+     ],
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md",
+     "meaning": "the add stakes 1/3 of the original round stake (before any RIDGE band boost)",
+     "name": "add_stake_frac_of_original",
+     "source_field": "dip_ladder.add_stake_frac_of_original"
+    }
+   ],
+   "id": "dip-ladder",
+   "live": true,
+   "name": "DIP LADDER",
+   "order": 3,
+   "role": "One dip add on a committed Terry position when our side's tradeable price falls to entry - step; the add carries ONE premade sell ticket for the whole add at fill + lift.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "ridge_band_boost",
+    "ridge_rule"
+   ],
+   "dials": [
+    {
+     "current": [
+      0.75,
+      0.85
+     ],
+     "graded": "~/workspace/micro-math/ridge-dip-confidence-sim-2026-12-01.md (the 0.75-0.85 band is the ONLY tier paying in both periods)",
+     "meaning": "RIDGE call-price band that arms the boost (inclusive in code; the study graded it half-open [0.75, 0.85) \u2014 see ridge_band_boost.band_edges)",
+     "name": "band",
+     "source_field": "ridge_band_boost.band"
+    },
+    {
+     "current": 1.2,
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md (Leg 3 boost grid)",
+     "meaning": "dip add stake multiplier inside the band (David's pick; the raw grid's x2.0 rests on the same 9 band adds and was not taken)",
+     "name": "boost_mult",
+     "source_field": "ridge_band_boost.mult"
+    }
+   ],
+   "id": "ridge-confidence-wire",
+   "live": true,
+   "name": "RIDGE CONFIDENCE WIRE",
+   "order": 4,
+   "role": "Confidence wire for the dip only: when RIDGE has fired on our side, timing-true, with its call price inside the band, the dip add sizes up by the boost mult. It never gates, skips, shrinks or stops anything; any read problem fails silent to base size.",
+   "status": "LIVE",
+   "sub_layers": [
+    {
+     "canonical_fields": [
+      "ridge_rider_layer"
+     ],
+     "dials": [
+      {
+       "current": 1.0,
+       "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+       "meaning": "hard cap on the rider's stake in USD",
+       "name": "cap",
+       "source_field": "ridge_rider_layer.cap"
+      },
+      {
+       "current": 0.1,
+       "graded": "~/workspace/micro-math/ridge-dip-riskfix-2026-11-30.md",
+       "meaning": "|live ask - fire price| > 0.10 at placement -> no order, MICRO_RIDGE_SKIP sealed, once per window",
+       "name": "max_dev",
+       "source_field": "ridge_rider_layer.deviation_guard.max_dev"
+      },
+      {
+       "current": 0.05,
+       "graded": "~/workspace/micro-math/ridge-rider-arming-2026-11-30.md",
+       "meaning": "minimum rider stake in USD",
+       "name": "stake_floor",
+       "source_field": "ridge_rider_layer.stake_floor"
+      }
+     ],
+     "id": "ridge-rider",
+     "live": true,
+     "name": "RIDGE RIDER (sub-layer)",
+     "role": "RIDGE's own separate bet layer (agree-only): one extra order on a window the lane PLAYED when RIDGE fired same-window/same-side; stake min(original, $1.00 cap, working pool), profits only; rides to settlement; deviation guard skips the fire if the live ask has moved more than max_dev from the fire price. Gated by the RIDGE-ARMED file.",
+     "status": "LIVE"
+    }
+   ]
+  },
+  {
+   "canonical_fields": [
+    "exit30"
+   ],
+   "dials": [
+    {
+     "current": 0.7,
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md (Leg 4)",
+     "meaning": "EXIT-30 applies only to entries below 0.70; entries at or above ride",
+     "name": "applies_only_if_entry_below",
+     "source_field": "exit30.applies_only_if_entry_below"
+    },
+    {
+     "current": 1.3,
+     "graded": "~/workspace/micro-math/model-fix-pack-2026-12-01.md (Leg 4: booked +$1.7946 at x1.30)",
+     "meaning": "sell the full position at entry x 1.30 (KEPT at x1.30 by the fix pack; x1.40 is a watch item only)",
+     "name": "mult",
+     "source_field": "exit30.mult"
+    },
+    {
+     "current": 0.97,
+     "graded": "~/workspace/micro-math/exit30-grading-2026-11-29.md",
+     "meaning": "a live price >= 0.97 rides to settlement even for an eligible position",
+     "name": "ride_above",
+     "source_field": "exit30.ride_above"
+    }
+   ],
+   "id": "exit-30",
+   "live": true,
+   "name": "EXIT-30",
+   "order": 5,
+   "role": "Entries priced below the threshold sell the FULL position on the spot when the live price reaches entry x mult (and stays below ride_above); a live price already >= ride_above rides to settlement untouched.",
+   "status": "LIVE"
+  },
+  {
+   "canonical_fields": [
+    "bottom_catch"
+   ],
+   "dials_note": "All bottom-catch dials live in the top-level 'bottom_catch' block (dials array) so the paper layer is self-contained in this one copy.",
+   "id": "bottom-catch",
+   "live": true,
+   "name": "BOTTOM-CATCH (the grab model)",
+   "order": 6,
+   "role": "LIVE in STACK-1 (since 2026-12-01T18:12:03Z) \u2014 a secondary grab set underneath the dip ladder: when OUR side (Terry's called side only) craters to an extreme low print mid-window, a premade resting limit order at the tier grabs a flat $0.25 with its sell ticket attached, to scalp the bounce or ride. Two engines, graded apart: CATCH-3025 (tiers 0.30/0.25) and DEEP-GRAB-10 (tier 0.10); tiers 0.20/0.15 stay paper-only. Full definition in the top-level 'bottom_catch' block.",
+   "status": "LIVE"
+  }
+ ],
+ "manifest_version": 1,
+ "market": {
+  "series": "crypto-updown-btc-5m",
+  "slug_pattern": "cpc-btc-updown-5m-YYYY-MM-DD-HHMMz",
+  "venue": "Polymarket US (API only \u2014 orders are signed API calls, never on-chain)",
+  "window_seconds": 300
+ },
+ "model": {
+  "name": "FIXPACK-1",
+  "rule_text": "Fixed model (David, Dec 1): the dip ladder's sell tickets were rebuilt from a full audit of every past add \u2014 one single ticket for the whole add at fill +15 cents; the old 98-cent top ticket missed 40 times and is deleted. RIDGE is now a confidence wire for the dip: when RIDGE has fired on our side with its call priced between 0.75 and 0.85, the dip add sizes up by 20 percent \u2014 it never gates or stops anything. EXIT-30 unchanged. Terry base, growth solve and stakes unchanged.",
+  "run": 5,
+  "start_bank": 17.6356,
+  "start_net_pl": -3.5988,
+  "start_record": {
+   "l": 122,
+   "w": 427
+  },
+  "started_at": "2026-12-01T15:06:13Z",
+  "status_at_packaging": "RUNNING"
+ },
+ "provenance": {
+  "build_note": "~/workspace/micro-math/fixpack-build-2026-12-01.md",
+  "study": "~/workspace/micro-math/model-fix-pack-2026-12-01.md",
+  "swap_script": "inject_growth_run5_20261201.py (executed 2026-12-01T15:06:13Z)",
+  "tests": "test_fixpack_20261201.py 30/30; test_riskfix_20261130.py and test_ridge_rider_20261130.py regressions green except assertions on the retired two-tranche ticket design"
+ },
+ "ridge_band_boost": {
+  "band": [
+   0.75,
+   0.85
+  ],
+  "band_edges": "inclusive in code (RIDGE_BOOST_BAND_LO <= px <= RIDGE_BOOST_BAND_HI). NOTE: the band study graded the band half-open [0.75, 0.85); a call priced exactly 0.85 boosts in the live build per David's build order but was not counted as a band add in the studies.",
+  "conditions_all_required": [
+   "a live-path RIDGE fire exists for this window, readable at the add moment",
+   "the fire is on the round's own side",
+   "timing-true: the fire's elapsed <= the add's elapsed",
+   "the fire's price is inside the band"
+  ],
+  "decision_logging": "the boost decision (mult, call price, why) is recorded on the add, in the MICRO_DIP_ADD seal, and in the booth log line",
+  "failure_mode": "fail-silent: any read problem returns mult 1.0 (base size), never an exception into the dip loop",
+  "mult": 1.2,
+  "price_field": "ridge_state.json fire['price'] \u2014 the overlay's leader price at the moment RIDGE's rule fired (the studies' pre-call price; same field the RIDGE rider reads via _ridge_fire)",
+  "role": "confidence wire only \u2014 it can only ADD size inside the band; it never gates, skips, shrinks or stops an add"
+ },
+ "ridge_rider_layer": {
+  "cap": 1.0,
+  "deviation_guard": {
+   "max_dev": 0.1,
+   "rule": "at placement, live venue ask vs fire price: |dev| > 0.10 -> no order, a MICRO_RIDGE_SKIP is sealed and ridge_layer.skips increments, once per window",
+   "unreadable_ask": "no fire and no skip (fail-silent)"
+  },
+  "exits": "rides to settlement; no dip adds, no scalps, no EXIT-30 on layer stake",
+  "gate_file": "RIDGE-ARMED (absent = layer dark)",
+  "lifetime_at_packaging": {
+   "cum_pl": -0.6684,
+   "fires": 20,
+   "losses": 3,
+   "skips": 19,
+   "wins": 17
+  },
+  "role": "RIDGE's own separate bet layer (agree-only), independent of the dip confidence wire",
+  "scope": "one extra order on a window the lane PLAYED, only when RIDGE fired on the same window and same side; an opposite fire changes nothing; the lane's original direction never changes",
+  "stake": "min(original round stake, 1.00, working pool); profits only",
+  "stake_floor": 0.05
+ },
+ "ridge_rule": {
+  "engine": "baby_engines.py CLEAN family (snapshot_lib.classify); the lane never re-implements the rule \u2014 it reads the overlay's live fire state",
+  "in_words": "From 120s in: if one side has held the window (<= 1 crossing of 50c, >= 75% of polls on its side) and leads by >= 0.15, call the leader and ride it to settlement.",
+  "max_crossings": 1,
+  "min_dominant_frac": 0.75,
+  "min_elapsed_s": 120,
+  "min_leader_dist": 0.15
+ },
+ "run_guard": {
+  "books": "Terry-lane bookings only (settles + EXIT-30 + dip bookings); pocket bookings never count",
+  "burned_at": "cum_pl <= -11.00 -> status BURNED",
+  "on_flip": "staking reverts to the turtle automatically and the dip ladder goes dark",
+  "target": 11.0,
+  "won_at": "cum_pl >= +11.00 -> status WON"
+ },
+ "stack": {
+  "base_manifest": {
+   "carry_over": "EXACT from stack-v2 \u2014 every field of the v2 manifest is present in this file at the same path with an identical value, EXCEPT the flips and additions recorded here: (1) the stack header (name STACK-1, stack_version 3, this base pointer); (2) the bottom_catch layer's status flip PAPER -> LIVE (live: true, paper_only: false, in both the top-level 'bottom_catch' block and its 'layers' entry); (3) the new top-level 'swap_record' block. Stack-v2 itself carries every FIXPACK-1 field from model-manifest.fixpack1.json exactly (see its own base_manifest pointer). Nothing else was restructured.",
+   "file": "model-manifest.stack-v2.json",
+   "sha256": "44a25f97d49be034eab42cdaf1cabe34e61f323ab8c19c8fea16c1a685955c9c"
+  },
+  "created": "2026-12-01",
+  "layer_order_top_to_bottom_as_fired": [
+   "terry-base",
+   "growth-solve",
+   "dip-ladder",
+   "ridge-confidence-wire",
+   "exit-30",
+   "bottom-catch"
+  ],
+  "name": "STACK-1",
+  "purpose": "The canonical one-copy stack manifest: the single file every operator grabs so all runners execute identical engine code and all real data is based on the same copy. Verify the sha256 pinned in MIRROR-DESIGN.md before running \u2014 a changed manifest is a different model, never adopted silently.",
+  "stack_version": 3
+ },
+ "state_schema": {
+  "buckets_at_packaging": {
+   "backup": 0.0,
+   "locked": 1.2771,
+   "main": 11.7972,
+   "reserve": 3.3029,
+   "rollover": 1.2008,
+   "working": 0.0576
+  },
+  "dip_add_fields": [
+   "n",
+   "stake",
+   "stake_from",
+   "trigger_price",
+   "fill_price",
+   "shares",
+   "open_shares",
+   "cost",
+   "order_id",
+   "side",
+   "at",
+   "sell_state",
+   "sold_qty",
+   "proceeds",
+   "cost_booked",
+   "profit",
+   "sells[]",
+   "boost_mult, ridge_call_price (recorded flat on the add under FIXPACK-1; boost_why goes to the MICRO_DIP_ADD seal and the booth log line)"
+  ],
+  "file": "micro_lane_state.json",
+  "growth_run_fields": [
+   "started_at",
+   "start_bank",
+   "start_net_pl",
+   "start_record{w,l}",
+   "cum_pl",
+   "status",
+   "target",
+   "model_name",
+   "model",
+   "rule",
+   "last_book_at"
+  ],
+  "retired_models_in_state": [
+   "GROWTH #1",
+   "GROWTH #2",
+   "GROWTH #3",
+   "GROWTH #4"
+  ],
+  "round_key_fields": [
+   "window",
+   "window_et",
+   "side",
+   "status",
+   "armed",
+   "decided_at",
+   "signals.terry_call{side,pct,seconds_in,created_at,source}",
+   "terry_first_call",
+   "entry_price",
+   "limit_price",
+   "stake",
+   "shares",
+   "cost",
+   "fill_status",
+   "order_id",
+   "slug",
+   "stake_rule",
+   "stake_from",
+   "settlement_side",
+   "result",
+   "payout",
+   "profit",
+   "sealed_play",
+   "sealed_settle",
+   "dip_adds[]",
+   "ridge_skip"
+  ]
+ },
+ "swap_record": {
+  "at": "2026-12-01T18:12:03Z",
+  "code": {
+   "backup": "micro_lane.py.bak-20261201-stack1",
+   "file": "micro_lane.py",
+   "md5_after": "a065dcbca2d0bd0902606dc5bb4c03d0",
+   "md5_before": "6e49182f38c06dd42354596cc27d8b35",
+   "tests": "test_stack1_20261201.py 35/35 PASS; regressions byte-identical on all 14 pre-existing suites"
+  },
+  "correction_1405z": {
+   "fixpack_1_after": {
+    "cum_pl_usd": -2.5617,
+    "record": {
+     "l": 9,
+     "w": 17
+    }
+   },
+   "fixpack_1_before": {
+    "cum_pl_usd": -2.8453,
+    "record": {
+     "l": 10,
+     "w": 17
+    }
+   },
+   "growth_4_after": {
+    "pl_usd": -0.8452,
+    "record": {
+     "l": 20,
+     "w": 67
+    }
+   },
+   "growth_4_before": {
+    "pl_usd": -0.5616,
+    "record": {
+     "l": 19,
+     "w": 67
+    }
+   },
+   "what": "GROWTH #4's last round (window 2026-12-01T14:05:00Z, PLAYED UP) was unsettled at the FIXPACK-1 swap and settled late at 15:49:24Z, so its -0.2444 round loss and -0.0392 dip-add settle (-0.2836 total) had booked into FIXPACK-1's run. Moved home to GROWTH #4 at this swap, per the correction promised to David."
+  },
+  "decision": "David, 2026-12-01 12:58 EST: the bottom catch is worthy of real trials \u2014 retire the old model, introduce the new stack and grade it; 12:59 EST: run everything live.",
+  "event": "STACK-1 swap \u2014 FIXPACK-1 retired, bottom-catch engines live",
+  "live_catch_engines": {
+   "CATCH-3025": {
+    "tiers": [
+     0.3,
+     0.25
+    ]
+   },
+   "DEEP-GRAB-10": {
+    "tiers": [
+     0.1
+    ]
+   },
+   "clock_gate_seconds": 60,
+   "gate_file": "CATCH-ARMED (nodal/)",
+   "paper_only_tiers": [
+    0.2,
+    0.15
+   ],
+   "primary_exit": "sell_at_0.50",
+   "side_lock": "terry_only",
+   "stake_flat_usd": 0.25
+  },
+  "new_run": {
+   "cum_pl": 0.0,
+   "model_name": "STACK-1",
+   "run": 6,
+   "start_bank_usd": 14.747,
+   "start_net_pl_usd": -6.4441,
+   "start_record": {
+    "l": 132,
+    "w": 444
+   },
+   "started_at": "2026-12-01T18:12:03Z",
+   "target_usd": 11.0
+  },
+  "retired_model": {
+   "final_pl_usd": -2.5617,
+   "final_record": {
+    "l": 9,
+    "w": 17
+   },
+   "name": "FIXPACK-1",
+   "note": "Retired as the best model so far (David's framing at the swap). Its full block is preserved in micro_lane_state.json under growth_run_prev and in the retired_models table on the Telegraph page.",
+   "raw_booked_before_correction": {
+    "cum_pl_usd": -2.8453,
+    "record": {
+     "l": 10,
+     "w": 17
+    }
+   },
+   "retired_at": "2026-12-01T18:12:03Z"
+  },
+  "ridge_layer_carried": {
+   "cum_pl": -0.729,
+   "fires": 22,
+   "losses": 4,
+   "skips": 22,
+   "wins": 18
+  }
+ },
+ "trigger": {
+  "history_fallback": "https://terrycalls.com/btc-history?days=1&flow=0",
+  "history_fallback_rule": "socket blind > 45s -> history poll every 30s",
+  "live_source": "wss://terrycalls.com/live?patch=1",
+  "measured_call_timing": "first call median 98s into the window (RIDGE signal study, 2026-12-01; study-measured, not a code constant)",
+  "signal": "Terry FIRST CALL only (the window's first call from Terry; locks and later calls never trigger an entry)",
+  "watcher_poll_s": 2
+ }
+}
